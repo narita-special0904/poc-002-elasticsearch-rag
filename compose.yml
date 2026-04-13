@@ -1,0 +1,39 @@
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.3.3
+    container_name: elasticsearch
+    environment:
+      - discovery.type=single-node             # シングルノードモード
+      - xpack.security.enabled=true            # PoC用：認証OFF（本番ではONに）--> Error誘発のためTrueに
+      - xpack.security.http.ssl.enabled=false
+      - ELASTIC_PASSWORD=changeme123
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g             # メモリ制限（環境に合わせて調整）
+    ports:
+      - "9200:9200"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    networks:
+      - elastic
+    mem_limit: 2g                       # コンテナのメモリ上限
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:9.3.3
+    container_name: kib01
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - ELASTICSEARCH_SERVICEACCOUNTTOKEN=${ELASTICSEARCH_SERVICEACCOUNTTOKEN}
+      - XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=abcdefghijklmnopqrstuvwxyz123456
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+    networks:
+      - elastic
+    restart: always
+
+volumes:
+  es_data:
+
+networks:
+  elastic:
+    driver: bridge
