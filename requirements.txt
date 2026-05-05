@@ -1,0 +1,7 @@
+langchain
+langchain-elasticsearch
+langchain-text-splitters
+elasticsearch>=8.13.0,<9.0.0
+langchain-openai
+openai
+python-dotenv
