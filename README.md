@@ -124,6 +124,45 @@ Elasticsearchの検索の特徴を教えてください
 Azure OpenAIの強みは何ですか？
 ```
 
+## 結果
+```
+チャンク数: 5
+✅ Elasticsearchへのインデックス登録完了
+
+==================================================
+質問: RAGとは何ですか？
+==================================================
+📄 取得されたドキュメント数: 3
+  [1] rag_intro.txt: RAG（Retrieval Augmented Generation）は外部知識ベースから関連情報を...
+  [2] rag_intro.txt: RAG（Retrieval Augmented Generation）は外部知識ベースから関連情報を...
+  [3] rag_intro.txt: RAG（Retrieval Augmented Generation）は外部知識ベースから関連情報を...
+
+💬 回答:
+RAG（Retrieval Augmented Generation）は、外部知識ベースから関連情報を取得し、LLMの回答精度を高める手法です。ハルシネーション（幻覚）の抑制に効果的です。
+
+==================================================
+質問: Elasticsearchの検索の特徴を教えてください
+==================================================
+📄 取得されたドキュメント数: 3
+  [1] elasticsearch_intro.txt: ElasticsearchはApache Luceneベースの分散型検索エンジンです。全文検索とベク...
+  [2] elasticsearch_intro.txt: ElasticsearchはApache Luceneベースの分散型検索エンジンです。全文検索とベク...
+  [3] elasticsearch_intro.txt: ElasticsearchはApache Luceneベースの分散型検索エンジンです。全文検索とベク...
+
+💬 回答:
+Elasticsearchの検索の特徴は、全文検索とベクター検索の両方をサポートしており、ハイブリッド検索が可能な点です。 এছอกจากนี้、Apache Luceneベースの分散型検索エンジンです。
+
+==================================================
+質問: Azure OpenAIの強みは何ですか？
+==================================================
+📄 取得されたドキュメント数: 3
+  [1] azure_openai_intro.txt: Azure OpenAIはMicrosoftのクラウドサービスでOpenAIのGPTモデルを提供しま...
+  [2] azure_openai_intro.txt: Azure OpenAIはMicrosoftのクラウドサービスでOpenAIのGPTモデルを提供しま...
+  [3] azure_openai_intro.txt: Azure OpenAIはMicrosoftのクラウドサービスでOpenAIのGPTモデルを提供しま...
+
+💬 回答:
+Azure OpenAIの強みは、エンタープライズ向けのセキュリティとコンプライアンスです。
+```
+
 ## Notes
 
 - このリポジトリは PoC 用です。実運用では PDF、社内文書、Web ページなどの外部データを読み込む処理を追加してください。
